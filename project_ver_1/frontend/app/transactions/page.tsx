@@ -37,6 +37,11 @@ export default function TransactionsPage() {
 
   useEffect(() => {
     if (session?.family_id) setFamilyIdInput(String(session.family_id));
+    if (typeof window !== "undefined" && window.location.search) {
+      const params = new URLSearchParams(window.location.search);
+      const f = params.get("filter");
+      if (f) setStatusFilter(f.toUpperCase());
+    }
   }, [session?.family_id]);
 
   const familyId = session?.family_id ?? Number(familyIdInput);

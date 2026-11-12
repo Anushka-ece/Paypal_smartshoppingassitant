@@ -10,4 +10,8 @@ node_modules/
 *.sqlite3
 voiceover_script.txt
 *voiceover*.txt
+*.m4a
+*.wav
+*.aiff
+audio/
 

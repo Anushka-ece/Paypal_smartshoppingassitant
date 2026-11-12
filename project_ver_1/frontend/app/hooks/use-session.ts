@@ -13,7 +13,17 @@ export function useSession() {
   useEffect(() => {
     try {
       const saved = window.sessionStorage.getItem(SESSION_KEY);
-      if (saved) setSession(JSON.parse(saved) as Session);
+      if (saved) {
+        setSession(JSON.parse(saved) as Session);
+      } else if (typeof window !== "undefined" && window.location.search) {
+        const params = new URLSearchParams(window.location.search);
+        const demo = params.get("demo_session");
+        if (demo) {
+          const parsed = JSON.parse(decodeURIComponent(demo)) as Session;
+          window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(parsed));
+          setSession(parsed);
+        }
+      }
     } catch {
       window.sessionStorage.removeItem(SESSION_KEY);
     } finally {
